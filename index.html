@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>EspArcade - Repositorio para Kodi</title>
+    <style>
+        :root {
+            --bg: #fafafa;
+            --text: #222;
+            --soft: #555;
+            --border: #ddd;
+            --code-bg: #eee;
+            --warn-bg: #fff8e1;
+            --warn-border: #f9a825;
+            --link: #1a73e8;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #181a18;
+                --text: #e9e8e2;
+                --soft: #b0b3ab;
+                --border: #333630;
+                --code-bg: #262924;
+                --warn-bg: rgba(245, 158, 11, 0.1);
+                --warn-border: #f59e0b;
+                --link: #6cb4ff;
+            }
+        }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 760px;
+            margin: 2em auto;
+            padding: 0 1em;
+            line-height: 1.65;
+            color: var(--text);
+            background: var(--bg);
+        }
+        h1 { margin-bottom: .2em; }
+        .sub { color: var(--soft); margin-top: 0; }
+        h2 { margin-top: 1.8em; }
+        code, pre {
+            background: var(--code-bg);
+            border-radius: 4px;
+            font-size: .92em;
+        }
+        code { padding: .15em .4em; }
+        pre { padding: .9em 1em; overflow-x: auto; line-height: 1.5; }
+        .warn {
+            background: var(--warn-bg);
+            border-left: 3px solid var(--warn-border);
+            padding: .75em 1em;
+            margin: .9em 0;
+            font-size: .93em;
+        }
+        li { margin-bottom: .5em; }
+        hr { border: none; border-top: 1px solid var(--border); margin: 1.8em 0; }
+        a { color: var(--link); }
+    </style>
+</head>
+<body>
+    <h1>EspArcade Repository</h1>
+    <p class="sub">14 juegos clásicos y Gamesek integrado para emulación. Sucesor de EKGames.</p>
+
+    <pre>
+<a href="repository.esparcade-1.0.0.zip">repository.esparcade-1.0.0.zip</a>
+<a href="addons.xml">addons.xml</a>
+<a href="addons.xml.md5">addons.xml.md5</a>
+    </pre>
+
+    <h2>Instalación desde repositorio (recomendado)</h2>
+    <ol>
+        <li>En Kodi ve a <strong>Ajustes</strong> → <strong>Administrador de archivos</strong> → <strong>Añadir fuente</strong>.</li>
+        <li>En <code>&lt;Ninguno&gt;</code> introduce esta dirección exacta:<br>
+            <strong><code>https://espakodi.github.io/esparcade/</code></strong>
+            <div class="warn">Con la barra final y empezando por <code>espakodi.github.io</code>. La dirección de GitHub (<code>github.com/espakodi/esparcade</code>) no sirve como fuente en Kodi.</div>
+        </li>
+        <li>Asígnale el nombre <code>esparcade</code> y pulsa <strong>OK</strong>.</li>
+        <li>Ve a <strong>Add-ons</strong> → icono de paquete (esquina superior izquierda) → <strong>Instalar desde archivo ZIP</strong>.<br>
+            <small>(Si aparece el aviso de seguridad: Ajustes → Sistema → Add-ons → activar «Orígenes desconocidos»).</small>
+        </li>
+        <li>Selecciona la fuente <code>esparcade</code> → <code>repository.esparcade-1.0.0.zip</code>.</li>
+        <li>Cuando termine de instalarse, ve a <strong>Instalar desde repositorio</strong> → <strong>EspArcade Repository</strong> → <strong>Add-ons de programas</strong> → <strong>EspArcade</strong> → <strong>Instalar</strong>.<br>
+            <small>(También sale en <strong>Add-ons de juegos</strong> → <strong>Proveedor de juegos</strong> → <strong>EspArcade</strong>).</small>
+        </li>
+    </ol>
+
+    <h2>Instalación descargando el ZIP</h2>
+    <p>Misma instalación sin configurar la fuente:</p>
+    <ol>
+        <li>Descarga <code>repository.esparcade-1.0.0.zip</code> con el enlace de arriba.</li>
+        <li>En Kodi: <strong>Add-ons</strong> → icono de paquete → <strong>Instalar desde archivo ZIP</strong> → selecciona el archivo descargado.</li>
+        <li>Continúa con el paso 6 del apartado anterior.</li>
+    </ol>
+    <div class="warn">Si instalas directamente <code>plugin.program.esparcade/plugin.program.esparcade-2.0.0.zip</code> sin el repositorio, EspArcade funcionará pero <strong>no recibirá actualizaciones automáticas</strong>.</div>
+
+    <h2>Verificación de integridad</h2>
+    <pre>plugin.program.esparcade-2.0.0.zip
+  MD5:    30ee0697ae96fc49869b9e3f7d0f6533
+  SHA256: bfc80ddbbeda672e39bcfbeb3700fc542f333ee028c96bc929fa87ef3bd9bbfa
+
+repository.esparcade-1.0.0.zip
+  MD5:    9222f872d2b3cf0490915a6f4750d1a4
+  SHA256: 47b793267708c221e9a78ec71892331ea513ade00ad28b903613e8f79c384411</pre>
+
+    <hr>
+    <p style="font-size:.9em;color:var(--soft);">
+        <strong>Aviso legal:</strong> Aquí no hay copias piratas. Los juegos que trae y los que descarga son libres, shareware o freeware, y su licencia permite redistribuirlos. No aloja, no distribuye y no enlaza copias de juegos comerciales. Los emuladores no incluyen juegos; los archivos que abras los pones tú y eres responsable de tener derecho a usarlos. Licencia GPL-2.0-or-later.
+    </p>
+</body>
+</html>

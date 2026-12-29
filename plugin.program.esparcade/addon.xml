@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.program.esparcade" name="EspArcade" version="2.0.0" provider-name="RubénSDFA1laberot">
+  <requires>
+    <import addon="xbmc.python" version="3.0.1"/>
+  </requires>
+  <!-- El único punto de entrada es el plugin. Declarar además xbmc.python.script hace que el add-on
+       salga dos veces en la lista de programas. El provides es necesario para que RunAddon sepa qué
+       ventana abrir; sin él, abrirlo desde un favorito no hace nada. -->
+  <extension point="xbmc.python.pluginsource" library="plugin.py">
+    <provides>executable game</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="es_ES">14 juegos clásicos y Gamesek integrado para emulación. Sucesor de EKGames.</summary>
+    <summary lang="en_GB">14 classic games and Gamesek built in for emulation. Successor to EKGames.</summary>
+    <description lang="es_ES">14 minijuegos clásicos para jugar en Kodi con mando a distancia, gamepad, teclado o pantalla táctil.[CR][CR]Incluye Gamesek para jugar con emuladores.</description>
+    <description lang="en_GB">14 classic mini games to play in Kodi with a remote, gamepad, keyboard or touchscreen.[CR][CR]Includes Gamesek for playing with emulators.</description>
+    <disclaimer lang="es_ES">Aquí no hay copias piratas. Los juegos que trae y los que descarga son libres, shareware o freeware, y su licencia permite redistribuirlos. No aloja, no distribuye y no enlaza copias de juegos comerciales. Los emuladores no incluyen juegos; los archivos que abras los pones tú y eres responsable de tener derecho a usarlos. La Biblioteca y los otros proveedores son add-ons de terceros, y su catálogo es cosa de sus autores.[CR][CR]Los minijuegos se manejan con el mando a distancia, con un gamepad, con el teclado o en una pantalla táctil. Casi todos los emuladores necesitan gamepad; unos pocos aceptan el teclado. Cada ficha lo dice antes de abrirlo.[CR][CR]Privacidad: Para planificar el desarrollo, la compatibilidad y el soporte, EspArcade registra de forma anónima el sistema operativo, la versión del add-on, la versión de Kodi, el nombre del add-on, la fecha y la hora del último uso (para descartar los datos de más de 30 días) y un identificador aleatorio de instalación (para no contar dos veces el mismo Kodi). No se guarda ninguna IP, ni datos personales, ni a qué juegos juegas ni qué archivos tuyos abres.</disclaimer>
+    <disclaimer lang="en_GB">There are no pirated copies here. The games it ships and the ones it downloads are free software, shareware or freeware, and their licence allows redistribution. It does not host, distribute or link copies of commercial games. Emulators do not include any games; the files you open are your own and you are responsible for having the right to use them. The Library and the other providers are third party add-ons, and their catalogue is down to their authors.[CR][CR]The mini games work with the TV remote, a gamepad, the keyboard or on a touchscreen. Most emulators need a gamepad; a few do accept keyboard input. Each entry says which before you open it.[CR][CR]Privacy: to plan development, compatibility and support, EspArcade records anonymously the operating system, the add-on version, the Kodi version, the add-on name, the date and time it was last used (so data older than 30 days can be dropped) and a random installation identifier (so the same Kodi is not counted twice). No IP addresses are stored, no personal data, and nothing about which games you play or which of your files you open.</disclaimer>
+    <license>GPL-2.0-or-later</license>
+    <platform>all</platform>
+    <language>es en</language>
+    <website>https://espatv.github.io/</website>
+    <assets>
+      <icon>icon.png</icon>
+      <fanart>fanart.jpg</fanart>
+    </assets>
+  </extension>
+</addon>
