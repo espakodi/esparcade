@@ -5,7 +5,9 @@ const nav = [...document.querySelectorAll(".nav-link")];
 const sections = nav.map(link => $(link.hash));
 const back = $(".back");
 
-async function updateVersion() {
+const addonLink = $('.downloads a[href^="plugin.program.esparcade/"]');
+
+async function updateAddon() {
   if (location.protocol === "file:") return;
   try {
     const response = await fetch("addons.xml", { cache: "no-cache" });
@@ -13,10 +15,15 @@ async function updateVersion() {
     const xml = new DOMParser().parseFromString(await response.text(), "application/xml");
     const version = xml.querySelector('addon[id="plugin.program.esparcade"]')?.getAttribute("version");
     if (!version || !/^\d+(?:\.\d+){2}$/.test(version)) return;
+    const file = `plugin.program.esparcade-${version}.zip`;
+    if (addonLink) {
+      addonLink.href = `plugin.program.esparcade/${file}`;
+      addonLink.textContent = file;
+    }
     $(".eyebrow span").textContent = `v${version}`;
   } catch {}
 }
-updateVersion();
+updateAddon();
 
 function updateNav() {
   const offset = $("header").offsetHeight + 50;
@@ -200,7 +207,7 @@ if (sounds) {
     link.addEventListener("click", () => {
       if (link.hash) sounds.playUI(link.hash.slice(1));
       else if (link.classList.contains("video")) sounds.playUI("video");
-      else if (link.hasAttribute("download")) sounds.playUI("repository");
+      else if (link.hasAttribute("download")) sounds.playUI(link === addonLink ? "addon" : "repository");
     });
   });
   document.querySelectorAll('input[name="metodo"]').forEach(input => {

@@ -398,7 +398,8 @@ function createArcadeAudio(onUnavailable) {
     zip() { noise(0, 113, 3700, 680, .62); hit(73, 350); },
     expand() { tri(0, 94, 285, 756, .79); },
     collapse() { tri(0, 94, 635, 211, .79); },
-    repository() { [890, 666, 444].forEach((hz, i) => tri(i * 55, 76, hz)); hit(169, 210); }
+    repository() { [890, 666, 444].forEach((hz, i) => tri(i * 55, 76, hz)); hit(169, 210); },
+    addon() { buzz(0, 144, 890, 155, .61); pop(138, 580, 0); }
   };
 
   return {
