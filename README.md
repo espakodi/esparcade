@@ -38,8 +38,8 @@ Permite instalar y recibir actualizaciones automáticas de **EspArcade** en Kodi
 ### `plugin.program.esparcade-2.0.0.zip`
 
 ```
-MD5:    30ee0697ae96fc49869b9e3f7d0f6533
-SHA256: bfc80ddbbeda672e39bcfbeb3700fc542f333ee028c96bc929fa87ef3bd9bbfa
+MD5:    ef9d3e62c61dfde1036d8f2b68cf2bc3
+SHA256: 21eb80b1e32f9d6a08f50f4ccc2fedfc61eefaf8d99f8016cf43aaf48c04111b
 ```
 
 ### `repository.esparcade-1.0.0.zip`
