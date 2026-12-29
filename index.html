@@ -1,112 +1,303 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="robots" content="noindex,nofollow">
-    <title>EspArcade - Repositorio para Kodi</title>
-    <style>
-        :root {
-            --bg: #fafafa;
-            --text: #222;
-            --soft: #555;
-            --border: #ddd;
-            --code-bg: #eee;
-            --warn-bg: #fff8e1;
-            --warn-border: #f9a825;
-            --link: #1a73e8;
-        }
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #181a18;
-                --text: #e9e8e2;
-                --soft: #b0b3ab;
-                --border: #333630;
-                --code-bg: #262924;
-                --warn-bg: rgba(245, 158, 11, 0.1);
-                --warn-border: #f59e0b;
-                --link: #6cb4ff;
-            }
-        }
-        body {
-            font-family: system-ui, -apple-system, sans-serif;
-            max-width: 760px;
-            margin: 2em auto;
-            padding: 0 1em;
-            line-height: 1.65;
-            color: var(--text);
-            background: var(--bg);
-        }
-        h1 { margin-bottom: .2em; }
-        .sub { color: var(--soft); margin-top: 0; }
-        h2 { margin-top: 1.8em; }
-        code, pre {
-            background: var(--code-bg);
-            border-radius: 4px;
-            font-size: .92em;
-        }
-        code { padding: .15em .4em; }
-        pre { padding: .9em 1em; overflow-x: auto; line-height: 1.5; }
-        .warn {
-            background: var(--warn-bg);
-            border-left: 3px solid var(--warn-border);
-            padding: .75em 1em;
-            margin: .9em 0;
-            font-size: .93em;
-        }
-        li { margin-bottom: .5em; }
-        hr { border: none; border-top: 1px solid var(--border); margin: 1.8em 0; }
-        a { color: var(--link); }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#07071c">
+  <meta name="description" content="Instala EspArcade en Kodi. Descubre sus 14 juegos clásicos y los emuladores de Gamesek, copia la fuente o descarga el ZIP del repositorio.">
+  <title>EspArcade · Juegos y emuladores para Kodi</title>
+  <link rel="icon" href="web/joystick.svg" type="image/svg+xml">
+  <link rel="preload" href="web/arcade.webp" as="image">
+  <link rel="stylesheet" href="web/arcade.css">
+  <script defer src="web/sonidos.js"></script>
+  <script defer src="web/arcade.js"></script>
 </head>
-<body>
-    <h1>EspArcade Repository</h1>
-    <p class="sub">14 juegos clásicos y Gamesek integrado para emulación. Sucesor de EKGames.</p>
+<body id="inicio">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="heart" viewBox="0 0 11 10">
+      <path fill="#cd175c" d="M1 1h3v1h3V1h3v1h1v3h-1v1H9v1H8v1H7v1H6v1H5V9H4V8H3V7H2V6H1V5H0V2h1z"/>
+      <path fill="#ff3874" d="M1 0h3v1h1v1h1V1h1V0h3v1h1v3h-1v1H9v1H8v1H7v1H6v1H5V8H4V7H3V6H2V5H1V4H0V1h1z"/>
+      <path fill="#ffadc2" d="M1 1h2v1H2v1H1z"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 24 16">
+      <path fill="currentColor" fill-rule="evenodd" d="M3 0h18v1h2v2h1v10h-1v2h-2v1H3v-1H1v-2H0V3h1V1h2zM9 3v10l8-5z"/>
+    </symbol>
+    <symbol id="pad" viewBox="0 0 24 24">
+      <path d="M7 6h10c2 0 3 2 3.5 4l1.5 7a2.4 2.4 0 0 1-4 2l-3.1-3.5H9.1L6 19a2.4 2.4 0 0 1-4-2l1.5-7C4 8 5 6 7 6Z" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M6 11h5m-2.5-2.5v5M14 12h1.8M16 10h1.8" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="link" viewBox="0 0 24 24">
+      <path d="m9 15 6-6m-4-2 2-2a4.95 4.95 0 0 1 7 7l-3 3m-4 2-2 2a4.95 4.95 0 0 1-7-7l3-3" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="copy" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="8" y="8" width="13" height="13" rx="2"/>
+        <path d="M5 16H4q-1 0-1-2V5q0-2 2-2h10q1 0 1 1v1"/>
+      </g>
+    </symbol>
+    <symbol id="invader" viewBox="0 0 11 8">
+      <path fill="currentColor" fill-rule="evenodd" d="M2 0h1v1H2zm6 0h1v1H8zM3 1h1v1H3zm4 0h1v1H7zM2 2h7v1h1v1h1v3h-1V5H9v2H8V6H3v1H2V5H1v2H0V4h1V3h1zm1 1v1h1V3zm4 0v1h1V3zM3 7h2v1H3zm3 0h2v1H6z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 16 16">
+      <path fill="currentColor" d="M4 1h3v2h2v2h2v2h2v2h-2v2H9v2H7v2H4v-3h2v-2h2V9h1V7H8V6H6V4H4z"/>
+    </symbol>
+    <symbol id="download" viewBox="0 0 16 16">
+      <path fill="currentColor" d="M6 0h4v6h3v1h-1v1h-1v1h-1v1H9v1H7v-1H6V9H5V8H4V7H3V6h3zM1 11h2v2h10v-2h2v4H1z"/>
+    </symbol>
+    <symbol id="folder" viewBox="0 0 16 16">
+      <path fill="currentColor" fill-rule="evenodd" d="M0 2h6v1h2v1h7v2h1v7h-1v1H1v-1H0zm2 3v1h11V5zm0 3v4h12V8z"/>
+    </symbol>
+    <symbol id="speaker" viewBox="0 0 20 18">
+      <path fill="currentColor" d="M0 6h4V4h2V2h2V0h2v18H8v-2H6v-2H4v-2H0z"/>
+    </symbol>
+    <symbol id="muted" viewBox="0 0 20 18">
+      <path stroke="currentColor" stroke-width="2" d="m13 6 6 6m0-6-6 6"/>
+    </symbol>
+    <symbol id="waves" viewBox="0 0 20 18">
+      <path fill="currentColor" d="M12 5h2v2h1v4h-1v2h-2zm3-3h2v2h2v2h1v6h-1v2h-2v2h-2v-2h1v-2h2V6h-2V4h-1z"/>
+    </symbol>
+  </svg>
 
-    <pre>
-<a href="repository.esparcade-1.0.0.zip">repository.esparcade-1.0.0.zip</a>
-<a href="addons.xml">addons.xml</a>
-<a href="addons.xml.md5">addons.xml.md5</a>
-    </pre>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#inicio"><img src="web/joystick.svg" alt="" width="39" height="39">Esp<span>Arcade</span></a>
+      <nav aria-label="Principal">
+        <a class="nav-link" href="#inicio" aria-current="location">Inicio</a>
+        <a class="nav-link" href="#juegos">Juegos</a>
+        <a class="nav-link" href="#instalacion">Instalación</a>
+        <a class="nav-link" href="#archivos">Archivos</a>
+      </nav>
+      <button id="sound" class="sound" hidden aria-pressed="true" aria-label="Efectos de sonido">
+        <svg aria-hidden="true"><use href="#speaker"/><use class="off" href="#muted"/><use class="on" href="#waves"/></svg>
+        <span>Sonido</span><i aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
 
-    <h2>Instalación desde repositorio (recomendado)</h2>
-    <ol>
-        <li>En Kodi ve a <strong>Ajustes</strong> → <strong>Administrador de archivos</strong> → <strong>Añadir fuente</strong>.</li>
-        <li>En <code>&lt;Ninguno&gt;</code> introduce esta dirección exacta:<br>
-            <strong><code>https://espakodi.github.io/esparcade/</code></strong>
-            <div class="warn">Con la barra final y empezando por <code>espakodi.github.io</code>. La dirección de GitHub (<code>github.com/espakodi/esparcade</code>) no sirve como fuente en Kodi.</div>
+  <main>
+    <div class="hero">
+      <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="wrap intro">
+        <div class="eyebrow">
+          <div class="lives" aria-hidden="true">
+            <svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg>
+          </div>
+          Add-on para Kodi <span>v2.0.0</span>
+        </div>
+        <h1><img src="web/esparcade.svg" width="717" height="110" alt="EspArcade"></h1>
+        <p>14 juegos clásicos y emuladores con Gamesek.</p>
+        <div class="actions">
+          <a class="btn primary" href="#instalacion"><svg aria-hidden="true"><use href="#download"/></svg>Instalar</a>
+          <a class="btn video" href="https://www.youtube.com/watch?v=LP3PNQT4zVI" target="_blank" rel="noopener noreferrer"
+             title="Ver en YouTube (se abre en otra pestaña)"><svg aria-hidden="true"><use href="#play"/></svg>Vídeo</a>
+          <a class="btn secondary" href="#juegos"><svg aria-hidden="true"><use href="#pad"/></svg>Ver juegos</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap source" id="fuente">
+      <strong><svg aria-hidden="true"><use href="#link"/></svg>Fuente para Kodi</strong>
+      <code id="url">https://espakodi.github.io/esparcade/</code>
+      <button class="copy" hidden><svg aria-hidden="true"><use href="#copy"/></svg><span>Copiar URL</span></button>
+    </div>
+    <p id="feedback" role="status"></p>
+
+    <section class="wrap" id="juegos">
+      <div class="section-title">
+        <h2><svg aria-hidden="true"><use href="#invader"/></svg>Juegos incluidos</h2>
+        <div class="rule"></div>
+        <div class="controls" hidden>
+          <button class="prev" aria-label="Juegos anteriores"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="next" aria-label="Juegos siguientes"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div id="catalogo" class="shelf" role="group" aria-label="Catálogo de juegos">
+        <button disabled class="game" data-game="snake" style="--x:0%;--y:0%"
+                data-info="Gira para comerte las manzanas. Con cada bocado la serpiente crece y te queda menos espacio para esquivar tu propia cola."
+                data-tip="Deja un pasillo libre junto al borde para poder volver al centro.">
+          <span class="cover"></span>Snake
+        </button>
+        <button disabled class="game" data-game="bloques" style="--x:50%;--y:0%"
+                data-info="Gira y coloca las piezas que caen. Cada fila que completes desaparece y te deja espacio para seguir jugando."
+                data-tip="Fíjate en la sombra antes de soltar una pieza. Te indica dónde va a caer.">
+          <span class="cover"></span>Bloques
+        </button>
+        <button disabled class="game" data-game="batalla" style="--x:100%;--y:0%"
+                data-info="Derriba las naves que entran en formación y esquiva sus ataques en picado."
+                data-tip="Si aciertas a una nave mientras se lanza a por ti, ganas más puntos.">
+          <span class="cover"></span>Batalla espacial
+        </button>
+        <button disabled class="game" data-game="comecocos" style="--x:0%;--y:100%"
+                data-info="Recorre el laberinto y recoge todos los puntos mientras huyes de los fantasmas."
+                data-tip="Guarda los cocos grandes para cuando te acorralen. Durante unos segundos podrás comerte a los fantasmas.">
+          <span class="cover"></span>Comecocos
+        </button>
+        <button disabled class="game" data-game="rana" style="--x:50%;--y:100%"
+                data-info="Esquiva los coches y salta de tronco en tronco para llevar a la rana hasta la otra orilla."
+                data-tip="Antes de saltar al río, mira hacia dónde te llevará el tronco.">
+          <span class="cover"></span>La rana que cruza
+        </button>
+        <button disabled class="game" data-game="minas" style="--x:100%;--y:100%"
+                data-info="Destapa las casillas seguras y marca con una bandera cada mina que localices. Los números cuentan las minas vecinas."
+                data-tip="Si un número ya tiene suficientes minas identificadas alrededor, las demás casillas vecinas son seguras.">
+          <span class="cover"></span>Buscaminas
+        </button>
+        <button disabled class="game set2" data-game="burbujas" style="--x:0%;--y:0%"
+                data-info="Apunta al techo y junta al menos tres burbujas del mismo color para hacerlas estallar."
+                data-tip="Rompe los grupos que sostienen a otros. Caerán también las burbujas que se queden colgando.">
+          <span class="cover"></span>Burbujas
+        </button>
+        <button disabled class="game set2" data-game="memoria" style="--x:33.3333%;--y:0%"
+                data-info="Levanta dos cartas en cada turno. Encuentra todas las parejas en el menor número de intentos posible."
+                data-tip="Prueba primero con una carta nueva. Si ya has visto su pareja, sabrás dónde buscarla.">
+          <span class="cover"></span>Memoria
+        </button>
+        <button disabled class="game set2" data-game="marcianitos" style="--x:66.6667%;--y:0%"
+                data-info="Dispara desde abajo y frena la invasión. Cada vez que desaparece un marciano, el resto de la formación gana velocidad."
+                data-tip="Apunta un poco por delante de los últimos marcianos para compensar su velocidad.">
+          <span class="cover"></span>Marcianitos
+        </button>
+        <button disabled class="game set2" data-game="tuberias" style="--x:100%;--y:0%"
+                data-info="Cada pulsación da un aletazo. Calcula la caída del pájaro para pasar por el hueco entre las tuberías."
+                data-tip="Prueba con pulsaciones cortas y regulares para mantener la altura.">
+          <span class="cover"></span>Esquiva tuberías
+        </button>
+        <button disabled class="game set2" data-game="suma" style="--x:0%;--y:100%"
+                data-info="Desliza todas las fichas a la vez. Cuando se tocan dos iguales se suman. El objetivo es formar la ficha de 2048."
+                data-tip="Intenta mantener la ficha de mayor valor en una esquina y ordena las demás a su lado.">
+          <span class="cover"></span>2048
+        </button>
+        <button disabled class="game set2" data-game="pong" style="--x:33.3333%;--y:100%"
+                data-info="Mueve la pala y devuelve la bola hasta que consigas colarla al otro lado de la pista. La máquina irá acelerando."
+                data-tip="Vuelve al centro después de cada golpe para llegar a los dos extremos.">
+          <span class="cover"></span>Ping pong
+        </button>
+        <button disabled class="game set2" data-game="solitario" style="--x:66.6667%;--y:100%"
+                data-info="Ordena los cuatro palos del as al rey. En las columnas debes alternar colores y colocar las cartas en orden descendente."
+                data-tip="Da prioridad a los movimientos que dejan al descubierto una carta boca abajo.">
+          <span class="cover"></span>Solitario
+        </button>
+        <button disabled class="game set2" data-game="meteoritos" style="--x:100%;--y:100%"
+                data-info="Gira la nave, dale impulso y dispara. Cada roca que destruyes se divide en fragmentos más pequeños y rápidos."
+                data-tip="Usa impulsos cortos. La nave seguirá moviéndose por inercia cuando sueltes el botón.">
+          <span class="cover"></span>Meteoritos
+        </button>
+      </div>
+      <div class="scrollbar" hidden>
+        <input type="range" min="1" value="1" aria-controls="catalogo" aria-label="Desplazar juegos">
+        <span class="position" aria-hidden="true"></span>
+      </div>
+      <div class="game-info">
+        <p><svg aria-hidden="true"><use href="#pad"/></svg><span><strong>14 clásicos</strong> para jugar con el mando de la tele, gamepad, teclado o pantalla táctil.</span></p>
+        <p><svg aria-hidden="true"><use href="#invader"/></svg><span><strong>Gamesek</strong> te permite abrir tus juegos con emuladores. La mayoría necesita un gamepad.</span></p>
+      </div>
+    </section>
+
+    <section class="guide" id="instalacion">
+      <div class="wrap setup">
+        <div>
+          <h2><svg aria-hidden="true"><use href="#download"/></svg>Instalar en Kodi</h2>
+          <fieldset>
+            <legend class="sr-only">Método de instalación</legend>
+            <input class="sr-only" type="radio" name="metodo" id="via-url" checked>
+            <label for="via-url">Desde la fuente</label>
+            <input class="sr-only" type="radio" name="metodo" id="via-zip">
+            <label for="via-zip">Desde el ZIP</label>
+            <ol>
+              <li class="via-url">
+                <h3>Añade la fuente</h3>
+                <p>En <b>Ajustes → Administrador de archivos → Añadir fuente</b>, selecciona <b>&lt;Ninguno&gt;</b> e introduce esta dirección con la barra final.</p>
+                <div class="address">
+                  <code>https://espakodi.github.io/esparcade/</code>
+                  <button class="copy" aria-label="Copiar URL" hidden><svg aria-hidden="true"><use href="#copy"/></svg></button>
+                </div>
+                <p>Llámala <code>esparcade</code> o como quieras y pulsa <b>OK</b>. La dirección de GitHub acabada en <code>.com</code> no sirve como fuente.</p>
+              </li>
+              <li class="via-zip">
+                <h3>Descarga el repositorio</h3>
+                <p>Guarda el archivo en una carpeta a la que puedas acceder desde Kodi. Con este método también recibirás actualizaciones automáticas.</p>
+                <a class="zip" href="repository.esparcade-1.0.0.zip" download><svg aria-hidden="true"><use href="#download"/></svg>Descargar ZIP del repositorio</a>
+              </li>
+              <li>
+                <h3>Instala el repositorio</h3>
+                <p>Abre <b>Add-ons</b>, pulsa el icono del paquete de arriba a la izquierda y elige <b>Instalar desde archivo ZIP</b>.</p>
+                <p class="via-url">Entra en la fuente que acabas de añadir y selecciona <code>repository.esparcade-1.0.0.zip</code>.</p>
+                <p class="via-zip">Busca y selecciona el archivo <code>repository.esparcade-1.0.0.zip</code> que acabas de descargar.</p>
+                <details>
+                  <summary>¿Kodi muestra un aviso de seguridad?</summary>
+                  <p>Activa <b>Orígenes desconocidos</b> en <b>Ajustes → Sistema → Add-ons</b> y vuelve a seleccionar el ZIP.</p>
+                </details>
+              </li>
+              <li>
+                <h3>Instala EspArcade</h3>
+                <p>Cuando Kodi confirme la instalación, ve a <b>Instalar desde repositorio → EspArcade Repository → Add-ons de programas → EspArcade → Instalar</b>.</p>
+                <p>También lo encontrarás en <b>Add-ons de juegos → Proveedor de juegos</b>.</p>
+              </li>
+            </ol>
+          </fieldset>
+        </div>
+        <div class="scene">
+          <img src="web/kodi.webp" loading="lazy" width="1536" height="1024" alt="Una partida de Snake en un televisor de tubo con un mando de TV y un gamepad.">
+          <p>El repositorio mantiene EspArcade al día con las actualizaciones automáticas de Kodi.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap files" id="archivos">
+      <div class="section-title">
+        <h2><svg aria-hidden="true"><use href="#folder"/></svg>Archivos</h2>
+        <div class="rule"></div>
+      </div>
+      <ul class="downloads">
+        <li>
+          <svg aria-hidden="true"><use href="#download"/></svg>
+          <a href="repository.esparcade-1.0.0.zip" download>repository.esparcade-1.0.0.zip</a><span>Repositorio · Actualización automática</span>
         </li>
-        <li>Asígnale el nombre <code>esparcade</code> y pulsa <strong>OK</strong>.</li>
-        <li>Ve a <strong>Add-ons</strong> → icono de paquete (esquina superior izquierda) → <strong>Instalar desde archivo ZIP</strong>.<br>
-            <small>(Si aparece el aviso de seguridad: Ajustes → Sistema → Add-ons → activar «Orígenes desconocidos»).</small>
+        <li>
+          <svg aria-hidden="true"><use href="#download"/></svg>
+          <a href="plugin.program.esparcade/plugin.program.esparcade-2.0.0.zip" download>plugin.program.esparcade/plugin.program.esparcade-2.0.0.zip</a><span>Solo el add-on · Actualización manual</span>
         </li>
-        <li>Selecciona la fuente <code>esparcade</code> → <code>repository.esparcade-1.0.0.zip</code>.</li>
-        <li>Cuando termine de instalarse, ve a <strong>Instalar desde repositorio</strong> → <strong>EspArcade Repository</strong> → <strong>Add-ons de programas</strong> → <strong>EspArcade</strong> → <strong>Instalar</strong>.<br>
-            <small>(También sale en <strong>Add-ons de juegos</strong> → <strong>Proveedor de juegos</strong> → <strong>EspArcade</strong>).</small>
-        </li>
-    </ol>
+      </ul>
+    </section>
 
-    <h2>Instalación descargando el ZIP</h2>
-    <p>Misma instalación sin configurar la fuente:</p>
-    <ol>
-        <li>Descarga <code>repository.esparcade-1.0.0.zip</code> con el enlace de arriba.</li>
-        <li>En Kodi: <strong>Add-ons</strong> → icono de paquete → <strong>Instalar desde archivo ZIP</strong> → selecciona el archivo descargado.</li>
-        <li>Continúa con el paso 6 del apartado anterior.</li>
-    </ol>
-    <div class="warn">Si instalas directamente <code>plugin.program.esparcade/plugin.program.esparcade-2.0.0.zip</code> sin el repositorio, EspArcade funcionará pero <strong>no recibirá actualizaciones automáticas</strong>.</div>
+    <a class="back" href="#inicio" aria-label="Volver arriba" title="Volver arriba" hidden>
+      <svg aria-hidden="true" viewBox="0 0 12 12">
+        <path fill="currentColor" d="M5 0h2v1h1v1h1v1h1v1h1v1h1v2H9V6H8V5H7v7H5V5H4v1H3v1H0V5h1V4h1V3h1V2h1V1h1z"/>
+      </svg>
+    </a>
+  </main>
 
-    <h2>Verificación de integridad</h2>
-    <pre>plugin.program.esparcade-2.0.0.zip
-  MD5:    ef9d3e62c61dfde1036d8f2b68cf2bc3
-  SHA256: 21eb80b1e32f9d6a08f50f4ccc2fedfc61eefaf8d99f8016cf43aaf48c04111b
+  <footer>
+    <div class="wrap">
+      <span>EspArcade · Sucesor de EKGames</span>
+      <details>
+        <summary>Aviso legal</summary>
+        <p>Los juegos incluidos y los que descarga EspArcade son libres, shareware o freeware y sus licencias permiten redistribuirlos. EspArcade no aloja, distribuye ni enlaza copias de juegos comerciales. Los emuladores no incluyen juegos. Usa solo archivos que tengas derecho a utilizar.</p>
+        <p>La Biblioteca y los demás proveedores son add-ons de terceros. Sus autores son responsables de sus catálogos.</p>
+      </details>
+    </div>
+  </footer>
 
-repository.esparcade-1.0.0.zip
-  MD5:    9222f872d2b3cf0490915a6f4750d1a4
-  SHA256: 47b793267708c221e9a78ec71892331ea513ade00ad28b903613e8f79c384411</pre>
-
-    <hr>
-    <p style="font-size:.9em;color:var(--soft);">
-        <strong>Aviso legal:</strong> Aquí no hay copias piratas. Los juegos que trae y los que descarga son libres, shareware o freeware, y su licencia permite redistribuirlos. No aloja, no distribuye y no enlaza copias de juegos comerciales. Los emuladores no incluyen juegos; los archivos que abras los pones tú y eres responsable de tener derecho a usarlos. Licencia GPL-2.0-or-later.
-    </p>
+  <dialog aria-labelledby="game-title" aria-describedby="description">
+    <button class="close" aria-label="Cerrar ficha">
+      <svg aria-hidden="true" viewBox="0 0 9 9">
+        <path fill="currentColor" d="M0 0h2v1h1v1h1v1h1V2h1V1h1V0h2v2H8v1H7v1H6v1h1v1h1v1h1v2H7V8H6V7H5V6H4v1H3v1H2v1H0V7h1V6h1V5h1V4H2V3H1V2H0Z"/>
+      </svg>
+    </button>
+    <span class="position"></span>
+    <div class="cover"></div>
+    <div class="sheet">
+      <div class="section-title">
+        <h2 id="game-title" aria-live="polite"></h2>
+        <div class="controls">
+          <button class="prev" aria-label="Juego anterior"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="next" aria-label="Juego siguiente"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <p id="description"></p>
+      <p class="tip"><strong>Truco</strong> <span></span></p>
+    </div>
+  </dialog>
 </body>
 </html>

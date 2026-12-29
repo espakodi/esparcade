@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-0.35 -0.35 71.7 11" fill-rule="evenodd">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".5" stop-color="#fff"/>
+      <stop offset=".51" stop-color="#e7eaff"/><stop offset="1" stop-color="#c5cafb"/>
+    </linearGradient>
+    <linearGradient id="aqua" x2="0" y2="1">
+      <stop stop-color="#aaffff"/><stop offset=".12" stop-color="#4cfff9"/>
+      <stop offset=".5" stop-color="#19f9f3"/><stop offset=".51" stop-color="#08e8f4"/>
+      <stop offset="1" stop-color="#00bdf1"/>
+    </linearGradient>
+    <path id="e" d="M0 0h7v2H2v1.5h4v2H2V7h5v2H0z"/>
+    <path id="a" d="M0 9V2h1V1h1V0h3v1h1v1h1v7H5V6.5H2V9z M2 4.5h3V2H2z"/>
+    <g id="esp">
+      <use xlink:href="#e"/>
+      <path transform="translate(8)" d="M1 0h6v2H2v1.5h4v1h1V8H6v1H0V7h5V5.5H1v-1H0V1h1z"/>
+      <path transform="translate(16)" d="M0 0h6v1h1v4H6v1H2v3H0z M2 2v2h3V2z"/>
+    </g>
+    <g id="arcade">
+      <use xlink:href="#a" x="24"/>
+      <path transform="translate(32)" d="M0 0h6v1h1v4H5v1h1v1h1v2H5V8H4V7H3V6H2v3H0z M2 2v2h3V2z"/>
+      <path transform="translate(40)" d="M1 0h5v1h1v2H5V2H2v5h3V6h2v2H6v1H1V8H0V1h1z"/>
+      <use xlink:href="#a" x="48"/>
+      <path transform="translate(56)" d="M0 0h5v1h1v1h1v5H6v1H5v1H0z M2 2v5h3V2z"/>
+      <use xlink:href="#e" x="64"/>
+    </g>
+  </defs>
+  <g stroke="#130b3c" stroke-width=".58" fill="#130b3c">
+    <use xlink:href="#esp" y="1.25"/><use xlink:href="#arcade" y="1.25"/>
+    <use xlink:href="#esp"/><use xlink:href="#arcade"/>
+  </g>
+  <use xlink:href="#esp" y="1.25" fill="#6842bc"/>
+  <use xlink:href="#esp" y=".7" fill="#9991ef"/>
+  <use xlink:href="#arcade" y="1.25" fill="#2439bb"/>
+  <use xlink:href="#arcade" y=".7" fill="#0072db"/>
+  <use xlink:href="#esp" fill="url(#ice)"/>
+  <use xlink:href="#arcade" fill="url(#aqua)"/>
+</svg>
